@@ -1,3 +1,7 @@
+**General notes for preparing questions:**
+- Avoid adding feature(s) that result in a change of less than 0.5% of the total mass, volume, and surface area of the part. The error tolerance that is granted for model evaluation is set to be 0.5%, accounting for any numerical error in Onshape's geometric solver. Therefore, missing feature(s) that result in less than 0.5% change of the part's properties will not be detected by the app. 
+- When multiple parts are evaluated within the same Part Studio, avoid having parts with properties that are very closed to each other numerically. When evaluating, all parts' properties are first sorted in order, and they are then compared and checked in order. Parts with very similar mass properties may result in different ordering when minor numerical errors are presented by Onshape's geometric solver. 
+
 To create and add questions to this project through the `Questioner` app, here are the question types that are currently supported: 
 - Single-part part studio questions ([SPSS](#single-part-part-studio-questions))
 - Multi-part part studio questions ([MPSS](#multi-part-part-studio-questions))
