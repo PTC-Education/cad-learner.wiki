@@ -28,3 +28,5 @@
 <img src="https://github.com/PTC-Education/cad-learner/blob/main/wiki-images/Pipe%20Source.png" width="400" />
 
 # Hard
+## Oblique Mount
+<img src="https://github.com/PTC-Education/cad-learner/blob/main/wiki-images/Oblique%20Mount%20Source.png" width="400" />
