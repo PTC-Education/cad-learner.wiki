@@ -1,0 +1,92 @@
+# Documentation on Data Collection 
+
+While the front-end of the app supports CAD modelling challenge questions with automatic geometric evaluation of correctness, the back-end of the app also collects a selection of design data from the users to support research studies. 
+
+- [Data Types](#data-types): types of data that the app is currently collecting 
+    - [Microversion description](#microversion-description) 
+    - [Feature list definition](#feature-list-definition) 
+    - [Shaded views of the workspace](#shaded-views-of-the-workspace)
+    - [Mesh representation of the model](#mesh-representation-of-the-model) 
+- [Data Collection](#data-collection): the occurrences when data are collected 
+    - [At first failure attempt](#at-first-failure-attempt)
+    - [At successful completion](#at-successful-completion)
+    - [At give-up confirmation](#at-give-up-confirmation)
+
+## Data Types 
+
+Each of the following sections details one type of design data that the app is currently collecting. However, at different occurrences, different types of data are being collected (see the [data collection section](#data-collection) for more details). 
+
+### Microversion descriptions 
+
+For every change made in an Onshape document, an immutable *microversion* is automatically created and logged by Onshape in the document’s history. When the data is recorded in the app, the `username` of every microversion entry (as obtained from Onshape's API) is automatically removed. This data type is retrieved using the `Document/getDocumentHistory` API endpoint ([ref](https://cad.onshape.com/glassworks/explorer/#/Document/getDocumentHistory)). 
+
+The microversion history is stored as a list of JSON objects in reversed chronological order. Every element of the list stores the description of one microversion. An example of a microversion description is shown below: 
+
+```json 
+{
+    "date": "2022-12-15T16:11:34.613+00:00",
+    "canBeRestored": true,
+    "description": "Part Studio 1 :: Insert feature : Sketch 1",
+    "userId": "888888888888888888888888",
+    "microversionId": "b54e0c116a5957a5e8f16a8f",
+    "nextMicroversionId": "97c088c56cc53473e43d9bfb"
+}
+```
+
+### Feature list definition 
+
+In an Onshape Part Studio, the models in the Part Studio are constructed and defined by a list of parametric features (i.e., the feature list). The definition of all features in the list, including the semantic naming of and the parameters specified to the features, can be retrieved using the `PartStudio/getPartStudioFeatures` API endpoint ([ref](https://cad.onshape.com/glassworks/explorer/#/PartStudio/getPartStudioFeatures)). 
+
+In an Onshape Assembly, the feature list refers to the list of mate features used to define the relationship between part instances. The feature list definition can be retrieved using the `Assembly/getFeatures` API endpoint ([ref](https://cad.onshape.com/glassworks/explorer/#/Assembly/getFeatures)). 
+
+All feature list definitions are stored in JSON format, as it is output from the API response. 
+
+### Shaded views of the workspace  
+
+In both Onshape Part Studio and Assembly, a shaded view image of the workspace can be taken using the API with the view angle specified by a view matrix. For every occurrence of shaded view image capture in the app, two isometric views are taken from the model. Every isometric projection is defined by a $\pm 45 \degree$ rotation of a vertical axis, followed by a rotation of $\arcsin{(\frac{1}{\sqrt{3}})} \degree$ about a horizontal axis. With two images, all six faces of the view cube are captured: 
+
+- `FRT` image captures the front, right, and top face of the view cube 
+- `BLB` image Capture the back, left, and bottom face of the view cube
+
+Shaded view images are captured using the `PartStudio/getPartStudioShadedViews` API endpoint ([ref](https://cad.onshape.com/glassworks/explorer/#/PartStudio/getPartStudioShadedViews)) in Part Studio and the `Assembly/getAssemblyShadedViews` API endpoint ([ref](https://cad.onshape.com/glassworks/explorer/#/Assembly/getAssemblyShadedViews)) in Assembly. Data stored in the app is in the following JSON format, where all images are base64 encoded, replacing the `xxxxxx`: 
+
+```json
+{
+    "FRT": "data:image/png;base64,xxxxxx", 
+    "BLB": "data:image/png;base64,xxxxxx"
+}
+```
+
+### Mesh representation of the model 
+
+For Part Studios only, all parts in the model can exported in mesh representation to allow geometric analysis of the product. The mesh data is first retrieved using the `PartStudio/exportPartStudioGltf` API endpoint ([ref](https://cad.onshape.com/glassworks/explorer/#/PartStudio/exportPartStudioGltf)). Then, the GLTF file is automatically converted to STL format to be stored. All stored STL files are base64 encoded to be stored as strings. 
+
+## Data Collection 
+
+At different occurrences, as detailed in the following sections, different types of design data (as introduced in the [data type section](#data-types)) are being collected. 
+
+### At first failure attempt
+
+After the first submission attempt, if the submitted model fails to pass the automatic evaluation, the following data are collected: 
+
+For "single-part part studio" questions and "multi-part part studio" questions: 
+
+- The [feature list definition](#feature-list-definition) at the point of failure 
+- Two [shaded view images](#shaded-views-of-the-workspace) of the Part Studio 
+- One [mesh representation](#mesh-representation-of-the-model) of the entire Part Studio, stored as one text string 
+
+### At successful completion
+
+After the successful attempt, which the submitted model passes the automatic evaluation, the following data are collected: 
+
+For "single-part part studio" questions and "multi-part part studio" questions: 
+
+- The [microversion history](#Microversion-descriptions) of the entire document from the microversion logged when the user started the question to the microversion logged when the model submission is evaluated to be correct 
+- The [feature list definition](#feature-list-definition) at the point of submission 
+- Two [shaded view images](#shaded-views-of-the-workspace) of the Part Studio  
+- One [mesh representation](#mesh-representation-of-the-model) of the entire Part Studio, stored in the format of `[(-1, "xxx")]`, where xxx is the base64 encoded STL as string 
+    - Ideally, one mesh can be exported after every non-sketch and non-plane feature in the feature list, where the first tuple item of every list item specifies the rollback bar index. However, due to technical constraints, this feature is currently not implemented. 
+
+### At give-up confirmation
+
+After the first failed submission attempt, the user is given the option to "give-up" on the question. The "give-up" button is available if and only if at least one failed submission has been made. At the point when the user gives up the question, the same types of data are collected as if the submission attempt was successful, as detailed in the [previous section](#at-successful-completion). However, the field for the boolean field `is_final_failure` will be set to be `True`. 
