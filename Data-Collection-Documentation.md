@@ -7,6 +7,7 @@ While the front-end of the app supports CAD modelling challenge questions with a
     - [Feature list definition](#feature-list-definition) 
     - [Shaded views of the workspace](#shaded-views-of-the-workspace)
     - [Mesh representation of the model](#mesh-representation-of-the-model) 
+    - [Assembly definition](#assembly-definition)
 - [Data Collection](#data-collection): the occurrences when data are collected 
     - [At first failure attempt](#at-first-failure-attempt)
     - [At successful completion](#at-successful-completion)
@@ -61,6 +62,10 @@ Shaded view images are captured using the `PartStudio/getPartStudioShadedViews` 
 
 For Part Studios only, all parts in the model can exported in mesh representation to allow geometric analysis of the product. The mesh data is first retrieved using the `PartStudio/exportPartStudioGltf` API endpoint ([ref](https://cad.onshape.com/glassworks/explorer/#/PartStudio/exportPartStudioGltf)). Then, the GLTF file is automatically converted to STL format to be stored. All stored STL files are base64 encoded to be stored as strings. 
 
+### Assembly definition 
+
+For Assemblies only, information of all part instances and mating features in the Assembly are exported for analysis. This is retrieved using the `Assembly/getAssemblyDefinition` API endpoint ([ref](https://cad.onshape.com/glassworks/explorer/#/Assembly/getAssemblyDefinition)). 
+
 ## Data Collection 
 
 At different occurrences, as detailed in the following sections, different types of design data (as introduced in the [data type section](#data-types)) are being collected. 
@@ -75,17 +80,29 @@ For "single-part part studio" questions and "multi-part part studio" questions:
 - Two [shaded view images](#shaded-views-of-the-workspace) of the Part Studio 
 - One [mesh representation](#mesh-representation-of-the-model) of the entire Part Studio, stored as one text string 
 
+For "assembly mating" questions: 
+
+- The [assembly definition](#assembly-definition) at the point of failure 
+- Two [shaded view images](#shaded-views-of-the-workspace) of the Assembly
+
 ### At successful completion
 
 After the successful attempt, which the submitted model passes the automatic evaluation, the following data are collected: 
 
+For all question types: 
+- The [microversion history](#Microversion-descriptions) of the entire document from the microversion logged when the user started the question to the microversion logged when the model submission is evaluated to be correct 
+
 For "single-part part studio" questions and "multi-part part studio" questions: 
 
-- The [microversion history](#Microversion-descriptions) of the entire document from the microversion logged when the user started the question to the microversion logged when the model submission is evaluated to be correct 
 - The [feature list definition](#feature-list-definition) at the point of submission 
 - Two [shaded view images](#shaded-views-of-the-workspace) of the Part Studio  
 - One [mesh representation](#mesh-representation-of-the-model) of the entire Part Studio, stored in the format of `[(-1, "xxx")]`, where xxx is the base64 encoded STL as string 
     - Ideally, one mesh can be exported after every non-sketch and non-plane feature in the feature list, where the first tuple item of every list item specifies the rollback bar index. However, due to technical constraints, this feature is currently not implemented. 
+
+For "assembly mating" questions: 
+
+- The [assembly definition](#assembly-definition) at the point of submission 
+- Two [shaded view images](#shaded-views-of-the-workspace) of the Assembly
 
 ### At give-up confirmation
 
