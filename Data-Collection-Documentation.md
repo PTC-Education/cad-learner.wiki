@@ -12,6 +12,7 @@ While the front-end of the app supports CAD modelling challenge questions with a
     - [At first failure attempt](#at-first-failure-attempt)
     - [At successful completion](#at-successful-completion)
     - [At give-up confirmation](#at-give-up-confirmation)
+- [Data Inclusion Criteria](#data-inclusion-criteria) 
 
 ## Data Types 
 
@@ -107,3 +108,13 @@ For "assembly mating" questions:
 ### At give-up confirmation
 
 After the first failed submission attempt, the user is given the option to "give-up" on the question. The "give-up" button is available if and only if at least one failed submission has been made. At the point when the user gives up the question, the same types of data are collected as if the submission attempt was successful, as detailed in the [previous section](#at-successful-completion). However, the field for the boolean field `is_final_failure` will be set to be `True`. 
+
+## Data Inclusion Criteria 
+
+Since data storage space is limited and can be expensive in the cloud, there are inclusion criteria set in the code to limit data collection from the `data_miner` of the app. Generally, we aim to collect a large enough amount of data for every question from a larger variety of users. In other words, we try to avoid collecting a lot of data for a few "old" questions that have been available for a long time, while losing the space available for newer questions. Meanwhile, we also try to avoid collecting too much data from only a few users, especially who keep attempting the same questions without much improvements. 
+
+Unless otherwise over-ridden by the maintainers, the following data inclusion criteria are implemented in the app: 
+
+- Every question collects a maximum of 250 entries of successful completion (i.e., data collection for a question stops once `question.completion_count >= 250`). 
+- The first 3 successful completions of a user for every question are collected (i.e., when `len(user.completed_history[str(question)]) <= 3`). 
+- After the first 3 entries for a question, new successful attempts are only recorded if and only if the new attempt spent less than 20% of the time spent for the fastest successful attempt in the user's history. In other words, we only collect data for new attempts when the user gains big improvements on the question. 
