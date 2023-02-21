@@ -5,6 +5,7 @@
 To create and add questions to this project through the `Questioner` app, here are the question types that are currently supported: 
 - Single-part part studio questions ([SPSS](#single-part-part-studio-questions))
 - Multi-part part studio questions ([MPSS](#multi-part-part-studio-questions))
+- Assembly mating questions ([ASMB](#assembly-mating-questions))
 
 ## Single-Part Part Studio Questions 
 
@@ -21,7 +22,7 @@ In the **public version**, there should be 3 - 4 elements, and they should also 
 3. (Optional) An *alternative format of the manufacturing drawing in portrait form*. Since the app will be opened by the users as a right-panel extension in their Onshape documents, images (the question drawings) are most likely better presented in a portrait style. However, all dimensions and the material type should be the same. 
 4. Export the drawing element of the portrait format (the standard format if the portrait format is not available) as a *JPEG image* and store it as a new element (tab) within the same Onshape document. Once the question is added to the app through the admin portal, an API request will be called to retrieve this image from the document to be presented in the app's page. 
 
-After preparation of all points listed above, (1) create a *version* and (2) make ONLY the **public version** to be public (**view-only**) through link sharing. The users will be directed to the public version (if they choose to) to view the drawings in more details. Then, the question can be added through the admin portal of the app following the instructions on the website. 
+After preparation of all points listed above, (1) create a *version* and (2) make ONLY the **public version** to be public with **link document permission** enabled. The users will be directed to the public version (if they choose to) to view the drawings in more details. Then, the question can be added through the admin portal of the app following the instructions on the website. 
 
 ## Multi-Part Part Studio Questions 
 
@@ -39,4 +40,29 @@ In the **public version**, there should be 3 - 5 elements, and they should also 
 3. (Optional) An *alternative format of the manufacturing drawing in portrait form*. Since the app will be opened by the users as a right-panel extension in their Onshape documents, images (the question drawings) are most likely better presented in a portrait style. However, all dimensions and the material type should be the same. 
 4. Export the drawing element of the portrait format (the standard format if the portrait format is not available) as a *JPEG image* and store it as a new element (tab) within the same Onshape document. Once the question is added to the app through the admin portal, an API request will be called to retrieve this image from the document to be presented in the app's page. 
 
-After preparation of all points listed above, (1) create a version and (2) make ONLY the **public version** to be public (**view-only**) through link sharing. The users will be directed to the public version (if they choose to) to view the drawings in more details. Then, the question can be added through the admin portal of the app following the instructions on the website. 
+After preparation of all points listed above, (1) create a version and (2) make ONLY the **public version** to be public with **link document permission** enabled. The users will be directed to the public version (if they choose to) to view the drawings in more details. Then, the question can be added through the admin portal of the app following the instructions on the website. 
+
+## Assembly Mating Questions 
+
+Every question should be prepared with two Onshape documents: one for the (internal) **source** model and one for the **public** version. 
+
+For the **source version**: 
+- All starting parts should be built in this document 
+- Material of all parts should be assigned 
+- The final (correct) assembly should be created with all starting parts in this document; you may also ask the users to use standard parts from Onshape Assembly as part of the question, but these should be clearly stated/instructed in the question 
+- This model should NOT be made public and should NOT be shared with anyone other than the question creator(s) 
+
+In the **public version**, there should be 4 - 5 elements, and they should also be prepared/created in the following order: 
+1. A *starting Part Studio* where all starting parts should be imported from the source document with Derived features. This starting Part Studio will be imported to the user's working Assembly as a whole as assembly instances, when they start the question. 
+    - If multiple instances of the same part are required, you can either import multiple derived parts into the starting Part Studio, or you can simply states the requirement in the question and ask the users to replicate the part themselves. 
+    - When the user starts a question, the entire Part Studio will be added into the user's working Assembly in the same space configuration as you see in the starting Part Studio. You may also want to also use the Transform feature in Onshape Part Studio to move the parts around in space, such that the starting Assembly for the students does not look too similar to the final expected Assembly. 
+2. A *reference assembly* of the final expected Assembly should be prepared in the following ways: 
+    - Once all parts are properly mated in an Assembly in the *source version*, duplicate the Assembly in the *source version* and delete all the mate features in the duplicated Assembly. Make sure to do this in the source version document, otherwise all the mates will be visible through micro versions. 
+    - Copy the new Assembly (with all mate features deleted) from the *source version* to the *public version*. This can be done by right-clicking at the tab in the bottom of the source-version document, choose "Copy to clipboard". In the *public-version* document, click the "+" button at the bottom left corner of the page (where you will go to create new Part Studios and Assemblies), and you should see an option to "Paste tab". 
+    - Once the new Assembly is pasted in the *source version*, you should be careful NOT to move any parts around, as this will affect the geometric measurements of the assembly. 
+    - This reference assembly will be used to (1) take the thumbnail image for the question, and (2) take the reference principal inertia of the whole assembly for submission evaluation of the question. 
+3. An *industry-standard manufacturing drawing* created in an Onshape Drawing using the reference Assembly. All geometric relations and interaction of parts should be outlined and labelled as if this is an official question for the Onshape certification exam. 
+4. (Optional) An *alternative format of the manufacturing drawing in portrait form*. Since the app will be opened by the users as a right-panel extension in their Onshape documents, images (the question drawings) are most likely better presented in a portrait style. However, all dimensions and relations should be the same. 
+5. Export the drawing element of the portrait format (the standard format if the portrait format is not available) as a *JPEG image* and store it as a new element (tab) within the same Onshape document. Once the question is added to the app through the admin portal, an API request will be called to retrieve this image from the document to be presented in the app's page. 
+
+After preparation of all points listed above, (1) create a *version* and (2) make ONLY the **public version** to be public with **link document permission** enabled. The users will be directed to the public version (if they choose to) to view the drawings in more details. Then, the question can be added through the admin portal of the app following the instructions on the website. 
