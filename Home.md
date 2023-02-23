@@ -1,4 +1,10 @@
 # Welcome to the cad-learner wiki!
 
-![Picture1](https://user-images.githubusercontent.com/15113020/214348341-9f976f53-fa59-49e7-b077-3d0829abc05c.png)
+## Overview of the informatics framework 
+
+![Picture1](https://user-images.githubusercontent.com/15113020/220923374-d90f4ec7-ac80-4fa0-a171-9a2acbb787de.png)
+
+## Front-end user experience 
+
+![Picture2](https://user-images.githubusercontent.com/15113020/220923605-6e274d3a-b99a-431a-a33d-738f5c364cb1.png)
 
