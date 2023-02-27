@@ -1,11 +1,15 @@
 **General notes for preparing questions:**
+
 - Avoid adding feature(s) that result in a change of less than 0.5% of the total mass, volume, and surface area of the part. The error tolerance that is granted for model evaluation is set to be 0.5%, accounting for any numerical error in Onshape's geometric solver. Therefore, missing feature(s) that result in less than 0.5% change of the part's properties will not be detected by the app. 
 - When multiple parts are evaluated within the same Part Studio, avoid having parts with properties that are very closed to each other numerically. When evaluating, all parts' properties are first sorted in order, and they are then compared and checked in order. Parts with very similar mass properties may result in different ordering when minor numerical errors are presented by Onshape's geometric solver. 
 
 To create and add questions to this project through the `Questioner` app, here are the question types that are currently supported: 
+
 - Single-part part studio questions ([SPSS](#single-part-part-studio-questions))
 - Multi-part part studio questions ([MPSS](#multi-part-part-studio-questions))
 - Assembly mating questions ([ASMB](#assembly-mating-questions))
+
+To ensure consistency in the collected data for research, we should avoid making changes to any published questions in the app once they are made available to the public (i.e., once data collection starts). However, the ability to updates to a question is still implemented to allow updates with small but necessary changes to the questions, but this feature should be used extra caution. For more instructions on this feature, go to [this section](#question-update). 
 
 ## Single-Part Part Studio Questions 
 
@@ -66,3 +70,19 @@ In the **public version**, there should be 4 - 5 elements, and they should also 
 5. Export the drawing element of the portrait format (the standard format if the portrait format is not available) as a *JPEG image* and store it as a new element (tab) within the same Onshape document. Once the question is added to the app through the admin portal, an API request will be called to retrieve this image from the document to be presented in the app's page. 
 
 After preparation of all points listed above, (1) create a *version* and (2) make ONLY the **public version** to be public with **link document permission** enabled. The users will be directed to the public version (if they choose to) to view the drawings in more details. Then, the question can be added through the admin portal of the app following the instructions on the website. 
+
+## Question Update
+
+As part of the main purpose of the informatics framework is enable research into design behaviours of different users on the same modelling question in CAD, every user should have access to the same question to ensure data consistency (i.e., a controlled experiment). In general, changes should not be made to a question once it is made public and data collection starts. If a question is found with major errors after it is published and attempted, the entire question should be unpublished (or deleted), and a new version of the question should be created for the app. 
+
+However, it is also possible that there could be instances when small changes (e.g., missing a small dimension, adding a minimal clarification) are necessary to ensure the question can be completed with minimal ambiguity after it is published. This should also preferably be done as early as possible, when not that many people have attempted the question yet. 
+
+To update a question: 
+
+1. Make all the necessary updates/changes in the source and/or public Onshape document for the question. 
+2. Create a new version in the **public-version** document. 
+3. Go to the admin portal of the app and update any modified information of the question that you would like to change. This includes at least the new version ID of the question document. 
+4. Save the new changes in the question. 
+5. Back to the page where a list of all questions in the database is shown, select the question that you just saved the updates, and choose "Force update selected questions" from the "Action" dropdown list at the top. Hit "Go" to initiate the updating action. If this step is not done, none of the saved changes will have an effect on the actual question data in the database.
+
+Note: the force update action should also be done to one question at a time. If the API response time takes too long to complete, the website may terminate the updating process automatically. 
