@@ -13,6 +13,7 @@ While the front-end of the app supports CAD modelling challenge questions with a
     - [At successful completion](#at-successful-completion)
     - [At give-up confirmation](#at-give-up-confirmation)
 - [Data Inclusion Criteria](#data-inclusion-criteria) 
+- [Access to Database](#access-to-database)
 
 ## Data Types 
 
@@ -118,3 +119,28 @@ Unless otherwise over-ridden by the maintainers, the following data inclusion cr
 - Every question collects a maximum of 250 entries of successful completion (i.e., data collection for a question stops once `question.completion_count >= 250`). 
 - The first 3 successful completions of a user for every question are collected (i.e., when `len(user.completed_history[str(question)]) <= 3`). 
 - After the first 3 entries for a question, new successful attempts are only recorded if and only if the new attempt spent less than 20% of the time spent for the fastest successful attempt in the user's history. In other words, we only collect data for new attempts when the user gains big improvements on the question. 
+
+## Access to Database 
+
+All collected data are stored in the Heroku PostgreSQL database in [data.heroku.com](https://data.heroku.com). For basic access, simply log in to your Heroku account, given you have the access permission. "Dataclips" are available on the website to run PostgreSQL queries and access data. 
+
+If more advanced data analysis is to be performed, you may need to use (e.g., download, modify, transform) the data. This should be done through an external script with connection established to the cloud database. To access the database, the "URI" of the database can be found in the "Datastore" that is accessible as stated in the previous paragraph. Under the "Settings" tab, you can view "Database Credentials". The "URI" should start with `postgres://` and contain `compute-1.amazonaws.com:5432`. Using the URI, a remote connection to the database can be established using the following sample code in Python: 
+
+```
+import pandas as pd 
+from sqlalchemy import create_engine 
+
+database_url = "postgresql://xxx.compute-1.amazonaws.com:5432/xxx"
+engine = create_engine(database_url)
+df = pd.read_sql('''
+    SELECT * 
+    FROM questioner_authuser 
+    ORDER BY expires_at DESC; 
+''', engine)
+print(df)
+``` 
+
+Notes: 
+- Replace the `database_url` with the actual URI of the database. Then, make sure to replace the starting `postgres://` with `postgresql://`. Everything following `//` should stay the same. 
+- Replace the query inside `pd.read_sql()` with your own PostgreSQL query to be executed. 
+- If everything works as intended, the queried database will be returned and stored in your `df` variable. 
