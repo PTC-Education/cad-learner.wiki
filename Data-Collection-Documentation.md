@@ -144,3 +144,4 @@ Notes:
 - Replace the `database_url` with the actual URI of the database. Then, make sure to replace the starting `postgres://` with `postgresql://`. Everything following `//` should stay the same. 
 - Replace the query inside `pd.read_sql()` with your own PostgreSQL query to be executed. 
 - If everything works as intended, the queried database will be returned and stored in your `df` variable. 
+- The `database_url` for the app is NOT permanent. Whenever an automatic maintenance is initiated and completed by Heroku, the `database_url` will change without prior notice. 
