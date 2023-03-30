@@ -124,9 +124,9 @@ Unless otherwise over-ridden by the maintainers, the following data inclusion cr
 
 All collected data are stored in the Heroku PostgreSQL database in [data.heroku.com](https://data.heroku.com). For basic access, simply log in to your Heroku account, given you have the access permission. "Dataclips" are available on the website to run PostgreSQL queries and access data. 
 
-If more advanced data analysis is to be performed, you may need to use (e.g., download, modify, transform) the data. This should be done through an external script with connection established to the cloud database. To access the database, the "URI" of the database can be found in the "Datastore" that is accessible as stated in the previous paragraph. Under the "Settings" tab, you can view "Database Credentials". The "URI" should start with `postgres://` and contain `compute-1.amazonaws.com:5432`. Using the URI, a remote connection to the database can be established using the following sample code in Python: 
+If more advanced data analysis is to be performed, you may need to use (e.g., download, modify, transform) the data. This should be done through an external script with connection established to the cloud database. To access the database, the "URI" of the database can be found in the "Datastore" that is accessible as stated in the previous paragraph. Under the "Settings" tab, you can view "Database Credentials". The "URI" should start with `postgres://` and contain `compute-1.amazonaws.com:5432`. Using the URI, a remote connection to the database can be established. Use the following code in Python to retrieve all collected design data from the users of the app: 
 
-```
+```py
 import pandas as pd 
 from sqlalchemy import create_engine 
 
@@ -134,14 +134,30 @@ database_url = "postgresql://xxx.compute-1.amazonaws.com:5432/xxx"
 engine = create_engine(database_url)
 df = pd.read_sql('''
     SELECT * 
-    FROM questioner_authuser 
-    ORDER BY expires_at DESC; 
+    FROM data_miner_historydata hd
+    LEFT JOIN data_miner_historydata_ps ON hd.id = historydata_ptr_id
+    ORDER BY hd.final_query_complete_time DESC; 
 ''', engine)
 print(df)
 ``` 
 
 Notes: 
 - Replace the `database_url` with the actual URI of the database. Then, make sure to replace the starting `postgres://` with `postgresql://`. Everything following `//` should stay the same. 
-- Replace the query inside `pd.read_sql()` with your own PostgreSQL query to be executed. 
+- You may modify the query inside `pd.read_sql()` with your own PostgreSQL query to be executed. 
 - If everything works as intended, the queried database will be returned and stored in your `df` variable. 
 - The `database_url` for the app is NOT permanent. Whenever an automatic maintenance is initiated and completed by Heroku, the `database_url` will change without prior notice. 
+
+You can either work within your local runtime of the Python script to conduct any research analysis you need to, or you can also export the collected data to be used in the future without querying the database every time you come back to this work. 
+
+However, there are two points should be noted: 
+- Data cannot be exported in CSV format. While CSV format separates columns with a separating character (usually `,` by default), the dataset itself contains many of the separator (even if you try other characters), hence the columns are not well separated when exported. However, exporting the data in Excel format works fine. 
+- When exporting the returned pandas Dataframe with the code above to Excel, the pandas package cannot export `datetime` objects with timezone information, hence we need to first clean the data columns with `datetime` data to remove the timezone information before exporting. 
+
+Following the code block from above, use the following code block to export the returned data to Excel: 
+
+```py
+datetime_cols = ['start_time', 'time_of_completion', 'final_query_complete_time', 'first_failed_time']
+for col in datetime_cols: 
+    df[col] = df[col].dt.tz_localize(None)
+df.to_excel("data.xlsx")
+```
