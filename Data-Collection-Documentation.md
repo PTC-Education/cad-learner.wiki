@@ -124,21 +124,21 @@ Unless otherwise over-ridden by the maintainers, the following data inclusion cr
 
 All collected data are stored in the Heroku PostgreSQL database in [data.heroku.com](https://data.heroku.com). For basic access, simply log in to your Heroku account, given you have the access permission. "Dataclips" are available on the website to run PostgreSQL queries and access data. 
 
-If more advanced data analysis is to be performed, you may need to use (e.g., download, modify, transform) the data. This should be done through an external script with connection established to the cloud database. To access the database, the "URI" of the database can be found in the "Datastore" that is accessible as stated in the previous paragraph. Under the "Settings" tab, you can view "Database Credentials". The "URI" should start with `postgres://` and contain `compute-1.amazonaws.com:5432`. Using the URI, a remote connection to the database can be established. Use the following code in Python to retrieve all collected design data from the users of the app: 
+If more advanced data analysis is to be performed, you may need to use (e.g., download, modify, transform) the data. This should be done through an external script with connection established to the cloud database. To access the database, the "URI" of the database can be found in the "Datastore" that is accessible as stated in the previous paragraph. Under the "Settings" tab, you can view "Database Credentials". The "URI" should start with `postgres://` and contain `compute-1.amazonaws.com:5432`. Using the URI, a remote connection to the database can be established. Use the following code in Python to retrieve all collected design data in Part Studios from the users of the app: 
 
 ```py
 import pandas as pd 
-from sqlalchemy import create_engine 
+from sqlalchemy import create_engine, text 
 
 database_url = "postgresql://xxx.compute-1.amazonaws.com:5432/xxx"
 engine = create_engine(database_url)
-df = pd.read_sql('''
+df = pd.DataFrame(engine.connect().execute(text('''
     SELECT * 
     FROM data_miner_historydata hd
     LEFT JOIN data_miner_historydata_ps ON hd.id = historydata_ptr_id
     ORDER BY hd.final_query_complete_time DESC; 
-''', engine)
-print(df)
+''')))
+print(df.info())
 ``` 
 
 Notes: 
