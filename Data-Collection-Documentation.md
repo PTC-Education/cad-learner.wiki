@@ -60,9 +60,30 @@ Shaded view images are captured using the `PartStudio/getPartStudioShadedViews` 
 }
 ```
 
+To view images in Python for example, given `imgs` being the dictionary of shaded view images above: 
+
+```py
+import base64 
+from IPython.display import display, Image 
+
+img = base64.b64decode(imgs['FRT'].split(',')[1])
+display(Image(img))
+```
+
 ### Mesh representation of the model 
 
 For Part Studios only, all parts in the model can exported in mesh representation to allow geometric analysis of the product. The mesh data is first retrieved using the `PartStudio/exportPartStudioGltf` API endpoint ([ref](https://cad.onshape.com/glassworks/explorer/#/PartStudio/exportPartStudioGltf)). Then, the GLTF file is automatically converted to STL format to be stored. All stored STL files are base64 encoded to be stored as strings. 
+
+To open and view a collected STL file in Python for example, given an STL file is stored in the variable `stl_data` as a string: 
+
+```py
+import trimesh 
+import base64
+
+stl_data = base64.b64decode(stl_data)
+mesh = trimesh.load(trimesh.util.wrap_as_stream(stl_data), file_type="stl", force="mesh")
+mesh.show()
+```
 
 ### Assembly definition 
 
@@ -87,6 +108,8 @@ For "assembly mating" questions:
 - The [assembly definition](#assembly-definition) at the point of failure 
 - Two [shaded view images](#shaded-views-of-the-workspace) of the Assembly
 
+No data are collected for "multi-step part studio" questions. 
+
 ### At successful completion
 
 After the successful attempt, which the submitted model passes the automatic evaluation, the following data are collected: 
@@ -106,9 +129,17 @@ For "assembly mating" questions:
 - The [assembly definition](#assembly-definition) at the point of submission 
 - Two [shaded view images](#shaded-views-of-the-workspace) of the Assembly
 
+For "multi-step part studio" questions: 
+
+- The time of completion for every step in a list of string 
+- The [feature list definition](#feature-list-definition) for every completed step in a list of JSON 
+- Two [shaded view images](#shaded-views-of-the-workspace) of the Part Studio for every completed step in a list of dictionary 
+
 ### At give-up confirmation
 
 After the first failed submission attempt, the user is given the option to "give-up" on the question. The "give-up" button is available if and only if at least one failed submission has been made. At the point when the user gives up the question, the same types of data are collected as if the submission attempt was successful, as detailed in the [previous section](#at-successful-completion). However, the field for the boolean field `is_final_failure` will be set to be `True`. 
+
+No data are collected for "multi-step part studio" questions. 
 
 ## Data Inclusion Criteria 
 
