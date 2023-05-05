@@ -1,4 +1,4 @@
-**Page last updated: 2023/APR/14**
+**Page last updated: 2023/May/05**
 
 This page documents all the questions (challenges) that are available in the app. 
 
@@ -22,4 +22,7 @@ For all questions, the ID of the question also indicate the question type:
 | ASMB_12 | Locking Pliers | Medium   | [Link](https://cad.onshape.com/documents/3e166440b458a3fa00454c12/) | |
 | ASMB_13 | Garden Shears | Medium    | [Link](https://cad.onshape.com/documents/af8889c1c51eff5c42760eb3/) | |
 | MPPS_14 | Arduino Enclosure | Challenging | [Link](https://cad.onshape.com/documents/f4b5102aa431436d98540c98/) | Sheet metal design |
-| MPPS_16 | Lathe Chuck Key | Unclassified | [Link](https://cad.onshape.com/documents/3555b2a145898f9a3eef3f80/) | |
+| MPPS_16 | Lathe Chuck Key | Easy | [Link](https://cad.onshape.com/documents/3555b2a145898f9a3eef3f80/) | |
+| MSPS_17 | Fan Mounting Bracket | Challenging | [Link](https://cad.onshape.com/documents/9c57179eb1e8c1404ae516e4/) | |
+| MSSP_18 | Toy Brick | Easy | [Link](https://cad.onshape.com/documents/e54cfc9ee8d59a215677731b/) | Use of complex master sketches, patterns, and mirroring |
+| MSPS_19 | Pipe Routing Bracket | Medium | [Link](https://cad.onshape.com/documents/06a198c05b9611d0683acc48/) | Use of patterning between steps|
